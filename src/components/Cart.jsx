@@ -1,4 +1,4 @@
-export default function Cart({ cart, updateQty, total, count, onClose, onOrder }) {
+export default function Cart({ cart, updateQty, total, count, onClose, onOrder, onQuote }) {
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="absolute inset-0 bg-black/70" onClick={onClose} />
@@ -39,6 +39,7 @@ export default function Cart({ cart, updateQty, total, count, onClose, onOrder }
               <span>Pickup: Tomorrow 6:30 AM</span>
             </div>
             <button onClick={onOrder} className="w-full bg-yellow-500 hover:bg-yellow-400 text-gray-900 py-3 rounded-lg font-bold text-lg transition">Submit Order</button>
+            <button onClick={onQuote} className="w-full mt-2 bg-teal-700 hover:bg-teal-600 text-white py-2.5 rounded-lg font-semibold text-sm transition border border-teal-600">📄 Generate Quote (PDF)</button>
             <p className="text-xs text-gray-600 text-center mt-2">Confirmed within 1 hour</p>
           </div>
         )}

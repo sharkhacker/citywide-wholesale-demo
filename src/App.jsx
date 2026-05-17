@@ -4,6 +4,7 @@ import Header from './components/Header';
 import CategoryBar from './components/CategoryBar';
 import ProductGrid from './components/ProductGrid';
 import Cart from './components/Cart';
+import Quote from './components/Quote';
 import StatsBar from './components/StatsBar';
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [search, setSearch] = useState('');
   const [showCart, setShowCart] = useState(false);
+  const [showQuote, setShowQuote] = useState(false);
   const [ordered, setOrdered] = useState(false);
 
   const filtered = products.filter((p) => {
@@ -60,7 +62,8 @@ function App() {
       <StatsBar />
       <CategoryBar categories={categories} active={activeCategory} setActive={setActiveCategory} />
       <ProductGrid products={filtered} addToCart={addToCart} />
-      {showCart && <Cart cart={cart} updateQty={updateQty} total={total} count={count} onClose={() => setShowCart(false)} onOrder={() => setOrdered(true)} />}
+      {showCart && <Cart cart={cart} updateQty={updateQty} total={total} count={count} onClose={() => setShowCart(false)} onOrder={() => setOrdered(true)} onQuote={() => { setShowCart(false); setShowQuote(true); }} />}
+      {showQuote && <Quote cart={cart} total={total} onClose={() => setShowQuote(false)} />}
       {count > 0 && !showCart && (
         <button onClick={() => setShowCart(true)} className="fixed bottom-4 right-4 bg-yellow-500 text-gray-900 px-5 py-3 rounded-full shadow-lg font-bold flex items-center gap-2 sm:hidden">
           🛒 {count} — ${total.toFixed(2)}
